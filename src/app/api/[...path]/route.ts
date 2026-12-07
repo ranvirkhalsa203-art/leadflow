@@ -246,7 +246,12 @@ async function handler(req: NextRequest) {
         message,
       )
     ) {
-      console.error("LeadFlow storage request failed");
+      console.error(
+        "LeadFlow storage request failed:",
+        (e as { code?: string }).code ?? "",
+        // Redact any connection string before it reaches the logs.
+        message.replace(/postgres(ql)?:\/\/\S+/gi, "postgres://[redacted]"),
+      );
       return json(
         { error: "Storage is unavailable. Check the server configuration." },
         503,
