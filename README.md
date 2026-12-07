@@ -4,7 +4,7 @@ A responsive Next.js / TypeScript workspace for service businesses: from first e
 
 ## Open locally
 
-Requires Node.js 22.13+ (tested on Node 24). Open this folder and double-click **Start LeadFlow.cmd**, then visit **http://127.0.0.1:3000**.
+Requires Node.js 24+. Open this folder and double-click **Start LeadFlow.cmd**, then visit **http://127.0.0.1:3000**.
 
 Or run:
 
@@ -51,7 +51,7 @@ The CI workflow starts PostgreSQL 16 and runs the storage/auth suite against it.
 
 ### Deployment
 
-Set `DATABASE_URL` and `APP_URL=https://your-exact-hostname` in the hosting environment. `APP_URL` must match the browser's origin; use the exact preview URL for preview deployments. Use Node.js 22.13+ or 24. Build with `npm run build`. Vercel can detect Next.js after GitHub is connected.
+Set `DATABASE_URL` and `APP_URL=https://your-exact-hostname` in the hosting environment. `APP_URL` must match the browser's origin; use the exact preview URL for preview deployments. Use Node.js 24. Build with `npm run build`. Vercel can detect Next.js after GitHub is connected.
 
 SQLite is intentionally rejected on Vercel because its filesystem does not persist reliably. On a persistent Node host, SQLite requires a writable persistent disk and a backup process. The default start command binds to localhost for local safety; use the host's recommended binding for a public server.
 
